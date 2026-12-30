@@ -19,3 +19,6 @@ Each page has a linked text attribution to [Kinglance.tech](https://kinglance.te
 
 ## Before publication
 Replace placeholder author bio, photo, book title, synopsis, release information, final cover, and retailer URLs with author-approved content. Verify permission for any real assets added. Confirm the domain, metadata, privacy requirements and hosting setup. Add real purchase or newsletter integrations only when desired and configured. No CMS, backend, newsletter form, checkout or analytics is included or implied to be connected. The site is a static prototype; the content can be edited in HTML. No live deployment has been performed.
+
+## Repository status
+This repository currently contains the project documentation only. The v0.2 website source package is prepared separately and has not yet been committed here.
