@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 690" role="img" aria-labelledby="art-title art-desc">
+<title id="art-title">Retro Martian vampire concept poster</title><desc id="art-desc">A silhouetted vampire with a high collar and fangs in front of a huge rust-red Mars, surrounded by stars and a vintage printed border.</desc>
+<defs>
+ <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.8" cy="1.8" r="1.1" fill="#191715" opacity=".46"/></pattern>
+ <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#f0d9a1" stroke-opacity=".12" stroke-width=".65"/></pattern>
+ <radialGradient id="planet" cx=".37" cy=".29" r=".78"><stop offset="0" stop-color="#efbc63"/><stop offset=".44" stop-color="#d66a38"/><stop offset=".84" stop-color="#a72f27"/><stop offset="1" stop-color="#6c211f"/></radialGradient>
+ <clipPath id="planetclip"><circle cx="310" cy="297" r="202"/></clipPath>
+ <clipPath id="sceneclip"><rect x="28" y="28" width="564" height="634" rx="1"/></clipPath>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ <g id="star"><path d="M0 -11 2 -2 11 0 2 2 0 11 -2 2 -11 0 -2 -2Z" fill="#e9c479"/></g>
+</defs>
+<rect width="620" height="690" fill="#e6c88e"/>
+<rect x="9" y="9" width="602" height="672" fill="#a52b25" stroke="#1b1916" stroke-width="3"/>
+<rect x="16" y="16" width="588" height="658" fill="#e6c88e" stroke="#1b1916" stroke-width="2"/>
+<rect x="24" y="24" width="572" height="642" fill="#1b1e1c" stroke="#1b1916" stroke-width="3"/>
+<g clip-path="url(#sceneclip)">
+ <rect x="28" y="28" width="564" height="634" fill="#252825"/>
+ <g fill="#c89e5c" opacity=".13">
+ <path d="M310 303L28 28H120Z"/><path d="M310 303L205 28H258Z"/><path d="M310 303L344 28H399Z"/><path d="M310 303L513 28H592V64Z"/><path d="M310 303L592 154V211Z"/><path d="M310 303L592 348V399Z"/><path d="M310 303L28 421V365Z"/><path d="M310 303L28 221V165Z"/>
+ </g>
+ <g opacity=".85"><use href="#star" x="76" y="129"/><use href="#star" x="544" y="96" transform="translate(109 19) scale(.8)"/><use href="#star" x="520" y="292"/><use href="#star" x="101" y="331"/><use href="#star" x="470" y="79" transform="translate(188 32) scale(.6)"/><use href="#star" x="64" y="416" transform="translate(20 125) scale(.7)"/></g>
+ <g fill="#f0d39a" opacity=".75"><circle cx="123" cy="94" r="2"/><circle cx="183" cy="71" r="2"/><circle cx="417" cy="99" r="2"/><circle cx="568" cy="181" r="2"/><circle cx="75" cy="266" r="2"/><circle cx="90" cy="194" r="1.8"/><circle cx="553" cy="389" r="2"/><circle cx="38" cy="351" r="1.5"/><circle cx="506" cy="143" r="1.8"/></g>
+ <circle cx="310" cy="297" r="213" fill="none" stroke="#bd7842" stroke-width="1.5" stroke-dasharray="2 7"/>
+ <circle cx="310" cy="297" r="205" fill="#1a1715" stroke="#f0d09a" stroke-width="2"/>
+ <circle cx="310" cy="297" r="202" fill="url(#planet)"/>
+ <g clip-path="url(#planetclip)">
+ <path d="M84 220Q170 154 260 170T496 151L548 193Q424 227 353 205T112 270Z" fill="#ab3827" opacity=".6"/>
+ <path d="M70 340Q144 256 231 278T410 270T554 258L561 321Q458 322 388 352T220 328T69 404Z" fill="#8f2925" opacity=".57"/>
+ <path d="M112 394Q228 347 300 382T507 371L530 427Q421 475 343 446T127 469Z" fill="#742421" opacity=".57"/>
+ <path d="M142 196Q202 124 310 127T465 159M111 241Q194 196 251 211T373 215M381 169Q430 183 462 205M121 352Q180 325 222 337M391 376Q464 354 498 326" stroke="#f1a65c" stroke-width="4" fill="none" opacity=".48"/>
+ <g fill="#8f3529" stroke="#e4a15a" stroke-width="2" opacity=".65"><ellipse cx="214" cy="184" rx="24" ry="12"/><ellipse cx="405" cy="239" rx="40" ry="19"/><ellipse cx="159" cy="299" rx="19" ry="9"/><ellipse cx="448" cy="337" rx="23" ry="13"/><ellipse cx="286" cy="135" rx="12" ry="6"/></g>
+ <rect x="105" y="95" width="410" height="404" fill="url(#dots)" opacity=".38"/>
+ </g>
+ <path d="M28 481L72 442 99 457 133 405 179 451 201 429 242 474 289 448 328 476 371 420 397 450 434 408 470 454 500 430 535 463 592 423V662H28Z" fill="#9f3929" stroke="#1b1b18" stroke-width="3"/>
+ <path d="M28 514L78 475 113 493 151 460 178 493 217 471 251 514 288 480 330 515 371 476 413 509 454 471 496 512 537 479 592 513V662H28Z" fill="#512a23" stroke="#1b1b18" stroke-width="3"/>
+ <g fill="#e2a05b" opacity=".58"><path d="M133 405l-9 37 19-12 14 7z"/><path d="M434 408l-17 47 24-20 12 10z"/><path d="M371 420l-10 33 15-11 11 8z"/><path d="M78 475l-17 30 25-12z"/></g>
+ <!-- High collar, cloak and vampire portrait: original illustration -->
+ <path d="M73 610Q84 548 152 505L163 397 232 440 310 488 388 440 457 397 468 505Q536 548 547 610L560 662H60Z" fill="#171a18" stroke="#e1aa58" stroke-width="2.6"/>
+ <path d="M163 397L179 521 277 610 232 440Z" fill="#9d2e28" stroke="#1a1917" stroke-width="4"/>
+ <path d="M457 397L441 521 343 610 388 440Z" fill="#9d2e28" stroke="#1a1917" stroke-width="4"/>
+ <path d="M171 414L195 507 268 579M449 414L425 507 352 579" fill="none" stroke="#de9352" stroke-width="2" opacity=".85"/>
+ <path d="M238 455L253 401H367L382 455 310 528Z" fill="#ba8251" stroke="#191a18" stroke-width="5"/>
+ <path d="M247 432L310 465 373 432 310 516Z" fill="#55362b"/>
+ <path d="M230 300Q221 281 230 253Q247 202 302 196Q362 192 384 240Q403 265 390 307L397 342 379 362 369 406Q344 439 310 448Q276 439 251 406L241 362 223 342Z" fill="#d8bd84" stroke="#181917" stroke-width="5"/>
+ <path d="M225 302L228 252Q241 202 288 195Q321 180 360 206Q394 225 395 280L388 323 375 283 354 248 327 270 305 253 278 277 258 253 243 282 234 322Z" fill="#1a1c19" stroke="#1a1c19" stroke-width="3"/>
+ <path d="M239 264Q263 224 298 222M324 217Q365 225 379 257" fill="none" stroke="#775445" stroke-width="3" opacity=".8"/>
+ <path d="M243 324L258 337 281 342 299 327 287 320 258 317Z M377 324L362 337 339 342 321 327 333 320 362 317Z" fill="#20221e"/>
+ <path d="M256 326L285 331 272 336Z M364 326L335 331 348 336Z" fill="#b92724" stroke="#e7b95f" stroke-width="1.1"/>
+ <path d="M245 312L281 305 298 319M375 312L339 305 322 319" stroke="#332a22" stroke-width="5" fill="none"/>
+ <path d="M306 327L295 363 312 372 325 361" fill="none" stroke="#76583a" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M252 351L274 366 264 389 249 374Z M368 351L346 366 356 389 371 374Z" fill="#a77d50"/>
+ <path d="M274 388Q310 374 346 388L333 408 310 416 287 408Z" fill="#27211c" stroke="#65402b" stroke-width="2"/>
+ <path d="M287 388L303 388 296 405Z M317 388L333 388 324 405Z" fill="#f5e2af"/>
+ <path d="M294 423Q310 429 326 423" stroke="#855a3c" stroke-width="3" fill="none"/>
+ <path d="M232 299L243 282 248 313 242 343 255 401 275 421 251 406 241 362 223 342Z M388 299L377 282 372 313 378 343 365 401 345 421 369 406 379 362 397 342Z" fill="url(#dots)" opacity=".62"/>
+ <path d="M238 461L310 528 382 461 353 555 310 587 267 555Z" fill="#e5c991" stroke="#191a18" stroke-width="4"/>
+ <path d="M286 512L310 527 334 512 327 546 310 537 293 546Z" fill="#9d2e28" stroke="#191a18" stroke-width="2"/>
+ <circle cx="310" cy="550" r="8" fill="#a72f27" stroke="#dcb366" stroke-width="2"/>
+ <path d="M152 505Q109 553 96 627M468 505Q511 553 524 627M207 543L249 630M413 543L371 630" fill="none" stroke="#716044" stroke-width="3" opacity=".66"/>
+ <path d="M28 582L92 565 150 594 208 574 264 610 332 591 389 617 460 576 528 595 592 565V662H28Z" fill="#1a1916" opacity=".9"/>
+ <path d="M28 612H592V662H28Z" fill="#1b1e1c"/>
+ <path d="M28 610H592M28 615H592" stroke="#ce9e57" stroke-width="1.5"/>
+ <rect x="28" y="28" width="564" height="634" fill="url(#fine)" opacity=".5"/>
+ <rect x="28" y="28" width="564" height="634" filter="url(#paper)" opacity=".075" style="mix-blend-mode:screen"/>
+</g>
+<g font-family="Georgia,serif" text-anchor="middle" fill="#f1d79b"><text x="310" y="53" font-size="10" font-weight="bold" letter-spacing="4">A TALE FROM BEYOND EARTH</text><text x="310" y="643" font-size="23" font-weight="bold" letter-spacing="4">MARS HAS SECRETS.</text><text x="310" y="656" font-size="7" letter-spacing="2.5">ORIGINAL CONCEPT ILLUSTRATION</text></g>
+<g stroke="#efc981" fill="none" stroke-width="1.2"><path d="M43 43h26m-26 0v26M577 43h-26m26 0v26M43 647h26m-26 0v-26M577 647h-26m26 0v-26"/></g>
+</svg>
