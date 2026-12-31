@@ -20,3 +20,125 @@
 .footer .developer-credit{margin-top:8px;font:600 12px/1.5 var(--sans);color:var(--muted)}
 .developer-credit a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .developer-credit a:hover{color:var(--light)}
+
+/* Version 0.3: single-page, scroll-driven opening. Original poster palette retained. */
+:root{--header-height:104px;--shadow:#161411;--reveal:0;--scene-h:max(500px,calc(100svh - var(--header-height)))}
+body.single-page{display:block;background:var(--shadow);background-image:none}
+.single-page .site-header{position:sticky;top:0;z-index:30;background:var(--shadow)}
+.single-page .site-header .masthead{background:var(--shadow)}
+.single-page .site-nav a[aria-current="location"]{color:var(--light);border-color:#a9753f;background:#3c211b}
+.single-page #home{scroll-margin-top:var(--header-height)}
+.single-page #book,.single-page #author{scroll-margin-top:calc(var(--header-height) + 12px)}
+.scene-run{position:relative;isolation:isolate;height:auto;background:var(--shadow)}
+.scene-stage{position:relative;height:var(--scene-h);min-height:500px;overflow:hidden;isolation:isolate;background:var(--shadow)}
+.motion-enabled .scene-run{height:calc(var(--scene-h) + 38svh)}
+.motion-enabled .scene-stage{position:sticky;top:var(--header-height)}
+.cosmos{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 72% 42%,#34352c 0%,#252825 28%,#1e201d 57%,#171815 100%);pointer-events:none}
+.cosmos:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#171815ee 0%,#171815c9 24%,#17181550 47%,transparent 69%);pointer-events:none}
+.rays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 16deg at 66% 46%,#ceaa6816 0deg 12deg,transparent 12deg 29deg);transform-origin:66% 46%;transform:translate3d(0,var(--ray-y,0px),0) rotate(var(--ray-angle,0deg))}
+.stars{position:absolute;inset:-12% 0;transform:translate3d(0,var(--stars-y,0px),0)}
+.stars svg{width:100%;height:100%;display:block;object-fit:cover}
+.planet{position:absolute;top:50%;right:clamp(2%,6vw,9%);width:clamp(430px,54vw,780px);aspect-ratio:1;transform:translate3d(var(--planet-x,0px),calc(-50% + var(--planet-y,0px)),0) scale(var(--planet-scale,1)) rotate(var(--planet-turn,0deg));transform-origin:center;filter:drop-shadow(0 0 36px #a62c2636)}
+.planet img{display:block;width:100%;height:auto}
+.planet-caption{position:absolute;bottom:13%;right:10%;font:700 10px/1.5 var(--sans);letter-spacing:.25em;color:#efce8f;opacity:.8;transform:translate3d(var(--planet-x,0px),var(--planet-y,0px),0)}
+.planet-caption span{color:#d66a38}
+.grain{position:absolute;inset:0;opacity:.24;background:repeating-linear-gradient(0deg,#efce8f0e 0 1px,transparent 1px 4px),radial-gradient(circle at 35% 35%,#0e0d0c 0 .7px,transparent 1px);background-size:auto,5px 5px;mix-blend-mode:soft-light}
+.scene-frame{position:absolute;inset:19px max(18px,calc((100vw - 1260px)/2));border:1px solid #a9753f88;pointer-events:none;z-index:2;opacity:var(--copy-opacity,1)}
+.scene-frame i{position:absolute;width:24px;height:24px;border:solid var(--gold);border-width:2px 0 0 2px;top:0;left:0}
+.scene-frame i:nth-child(2){left:auto;right:0;transform:rotate(90deg)}.scene-frame i:nth-child(3){top:auto;bottom:0;left:auto;right:0;transform:rotate(180deg)}.scene-frame i:nth-child(4){top:auto;bottom:0;transform:rotate(270deg)}
+.scene-inner{position:relative;height:100%;display:flex;align-items:center;z-index:3;pointer-events:none}
+.scene-copy{width:min(49%,570px);position:relative;opacity:var(--copy-opacity,1);transform:translate3d(0,var(--copy-y,0px),0);pointer-events:auto;padding:34px 0 64px}
+.scene-copy .kicker{color:#e0b36d;font-size:10px;letter-spacing:.2em;margin-bottom:17px}
+.scene-copy .poster-headline{color:var(--light);font-size:clamp(51px,7.1vw,106px);line-height:.91;text-shadow:3px 4px 0 #211b17;letter-spacing:-.025em;max-width:100%}
+.scene-copy .poster-headline span{color:#d66a38;text-shadow:2px 3px 0 #79221f,3px 4px 0 #1b1714;white-space:nowrap;transform:rotate(-2deg)}
+.scene-copy .rule{max-width:470px;color:var(--gold);margin-top:25px}
+.scene-copy .rule:before,.scene-copy .rule:after{background:#b48951}
+.scene-copy .hero-lead{color:var(--cream);font-size:clamp(17px,1.65vw,22px);line-height:1.5;text-shadow:0 1px 3px #161411;max-width:35ch}
+.scene-copy .meta{color:var(--gold)}
+.scene-copy .ticket{background:#79221f;border-color:var(--gold);box-shadow:3px 3px 0 #161411}
+.scene-copy .ticket:hover{background:#a62c26}.scene-copy .ticket.secondary{color:var(--cream);background:#16141166;border-color:#a9753f}.scene-copy .ticket.secondary:hover{background:#3c251c}
+.shadow-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;display:none}
+.motion-enabled .shadow-layer{display:block}
+
+.scroll-cue{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);z-index:7;text-align:center;display:none;width:150px;color:var(--gold)}
+.motion-enabled .scroll-cue{display:block}.scroll-cue a{text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:5px;padding:4px;color:var(--gold)}
+.cue-label{font:700 9px/1.5 var(--sans);letter-spacing:.21em;text-transform:uppercase;white-space:nowrap}.cue-arrow{font-size:22px;line-height:1}.cue-track{height:2px;width:80px;margin:6px auto 0;display:block;background:#a9753f44}.cue-track span{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--reveal));background:var(--gold)}
+.scene-two{padding-block:22px 45px}.story-section{padding:40px 0 55px;position:relative}.story-section + .story-section{border-top:1px solid #77512f;padding-top:58px}
+.chapter-line{display:flex;align-items:center;gap:12px;color:var(--gold);font:700 10px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.18em;margin-bottom:24px}.chapter-line span:last-child{margin-left:auto;text-align:right;color:var(--muted)}.chapter-star{display:flex;align-items:center;gap:12px;flex:1;color:#a9753f}.chapter-star:before,.chapter-star:after{content:"";height:1px;flex:1;background:#77512f}
+.single-page .subhead{margin-bottom:22px}.single-page .subhead h2{font:900 clamp(44px,7vw,82px)/.95 var(--display);text-transform:uppercase;color:var(--light);text-shadow:3px 3px 0 var(--red-dark);letter-spacing:.015em}
+.single-page .feature-frame{background:var(--shadow);border:1px solid #a9753f;box-shadow:none;padding:9px;gap:0;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:0}
+.single-page .feature-frame.book-frame{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.single-page .paper-panel,.single-page .author-art,.single-page .book-art{background:var(--shadow);background-image:none;color:var(--cream);border:0}
+.single-page .paper-panel{padding:clamp(25px,4vw,53px);border-left:1px solid #77512f}
+.single-page .paper-panel:after{display:none}.single-page .paper-panel h3[id]{font:900 clamp(34px,4vw,57px)/1 var(--display);text-transform:uppercase;color:#e2b264;margin-bottom:18px;overflow-wrap:break-word}
+.single-page .paper-panel .kicker,.single-page .notice h3{color:var(--gold)}.single-page .paper-panel .fineprint{color:var(--muted)}
+.single-page .paper-panel .lead{color:var(--light)}.single-page .rule{color:var(--gold)}
+.single-page .facts,.single-page .facts div{border-color:#77512f}.single-page .facts dt{color:var(--gold)}.single-page .facts dd{color:var(--cream)}
+.single-page .notice{background:var(--shadow);border:1px solid #a9753f}.single-page .ticket.secondary{color:var(--cream);border-color:#a9753f}.single-page .ticket.secondary:hover{background:#3c251c}
+.single-page .book-art{padding:23px}.single-page .book-art img{max-height:520px}.single-page .author-art:before{box-shadow:none}.single-page .author-art{margin:12px}.single-page .author-art .seal{max-width:250px}
+.closing-marquee{display:flex;align-items:center;justify-content:center;gap:22px;border-block:1px solid #77512f;padding:14px 6px;color:var(--gold);font:700 10px/1.5 var(--sans);letter-spacing:.17em;text-align:center}
+.single-page .footer{background:var(--shadow)}
+@media(max-width:1050px){.scene-copy{width:54%}.scene-copy .poster-headline{font-size:clamp(50px,7.5vw,83px)}.planet{right:0;width:clamp(410px,58vw,660px)}.planet-caption{right:5%}}
+@media(max-width:680px){
+ :root{--scene-h:max(610px,calc(100svh - var(--header-height)))}
+ .scene-stage{min-height:610px}.scene-frame{inset:10px}.scene-inner{align-items:flex-end}.scene-copy{width:100%;padding:18px 13px 73px}.scene-copy .poster-headline{font-size:clamp(46px,10.5vw,72px);line-height:.93}.scene-copy .poster-headline span{white-space:normal}.scene-copy .kicker{font-size:9px;letter-spacing:.15em;margin-bottom:12px}.scene-copy .rule{margin:13px 0 10px}.scene-copy .hero-lead{font-size:16px;max-width:36ch;line-height:1.4}.scene-copy .meta{font-size:9px;margin-top:10px}.scene-copy .actions{margin-top:14px;gap:9px}.scene-copy .ticket{min-height:40px;font-size:10px;padding:11px 12px}.planet{width: min(96vw,420px);right:-8%;top:24%;transform:translate3d(var(--planet-x,0px),calc(-50% + var(--planet-y,0px)),0) scale(var(--planet-scale,1)) rotate(var(--planet-turn,0deg))}.planet-caption{display:none}.rays{transform-origin:70% 20%;background:repeating-conic-gradient(from 16deg at 70% 20%,#ceaa6816 0deg 12deg,transparent 12deg 29deg)}.cosmos:after{background:linear-gradient(0deg,#171815 0%,#171815e8 26%,#171815bd 47%,#17181530 73%,transparent 95%)}
+ .scroll-cue{bottom:18px}.scene-two{padding-block:12px 32px}.story-section{padding:28px 0 38px}.story-section + .story-section{padding-top:42px}.chapter-line{font-size:8px;letter-spacing:.09em;margin-bottom:20px;gap:8px}.chapter-star{gap:6px}.single-page .subhead h2{font-size:48px}.single-page .feature-frame,.single-page .feature-frame.book-frame{grid-template-columns:minmax(0,1fr);padding:5px}.single-page .paper-panel{border-left:0;border-top:1px solid #77512f;padding:25px 19px}.single-page .book-frame .paper-panel{order:0}.single-page .book-art{padding:17px 15px 12px}.single-page .book-art img{max-height:385px}.single-page .paper-panel h3[id]{font-size:39px}.single-page .author-art{min-height:260px;margin:8px}.single-page .author-art .seal{width:175px}.closing-marquee{gap:8px;font-size:8px;letter-spacing:.08em}
+}
+@media(max-width:360px){.scene-copy{padding-inline:8px}.scene-copy .poster-headline{font-size:43px}.scene-copy .actions .ticket{width:auto}.scene-copy .hero-lead{font-size:15px}.chapter-line{letter-spacing:.04em}.scene-copy .meta{font-size:8px}}
+/* The effect is optional. No-JS, reduced-motion and short landscape viewports are normal scrolling pages. */
+@media(max-height:520px) and (orientation:landscape){:root{--scene-h:570px}.motion-enabled .scene-run{height:auto}.motion-enabled .scene-stage{position:relative;top:auto}.motion-enabled .scroll-cue,.motion-enabled .shadow-layer{display:none}.scene-copy{opacity:1!important;transform:none!important}.single-page .site-header{position:relative}}
+@media(prefers-reduced-motion:reduce){.motion-enabled .scene-run{height:auto}.motion-enabled .scene-stage{position:relative;top:auto}.motion-enabled .shadow-layer,.motion-enabled .scroll-cue{display:none}.scene-copy,.scene-frame{opacity:1!important;transform:none!important}.stars,.planet,.rays{--stars-y:0px!important;--planet-y:0px!important;--planet-scale:1!important;--ray-y:0px!important;--ray-angle:0deg!important}}
+@media(max-width:680px) and (max-height:740px) and (orientation:portrait){
+ :root{--scene-h:max(525px,calc(100svh - var(--header-height)))}
+ .single-page .topline{display:none}.single-page .masthead-inner{gap:7px;padding:9px 0 7px}.single-page .site-nav a{padding-block:9px}.scene-stage{min-height:525px}.scene-copy{padding-bottom:63px}.scene-copy .poster-headline{font-size:clamp(38px,10.6vw,52px)}.scene-copy .hero-lead{font-size:15px}.scene-copy .kicker{font-size:8px;margin-bottom:8px}.scene-copy .rule{margin-block:9px}.scene-copy .actions{margin-top:10px}.scene-copy .meta{margin-top:7px}.scroll-cue{bottom:13px}.planet{top:25%}
+}
+
+/* v0.4: supplied promotional copy, with the existing poster palette. */
+.scene-copy .evil-emphasis{font-weight:900;color:#efaa68;text-shadow:1px 2px 0 #79221f}
+.single-page .book-teaser .lead{max-width:38ch;font-size:clamp(20px,2.2vw,28px);line-height:1.45}
+.single-page .book-teaser .teaser-sting{color:#e2b264;font-family:var(--display);font-weight:900;font-size:clamp(23px,2.8vw,34px);line-height:1.2;margin-top:17px;text-wrap:balance}
+
+/* v0.5: longer approved opening line; preserve the original scene and palette. */
+.scene-copy .poster-headline{font-size:clamp(43px,5.1vw,78px);line-height:.99;text-wrap:balance}
+.scene-copy .poster-headline span{margin-top:9px}
+.scene-copy .rule{margin-bottom:4px}
+@media(max-width:1050px){.scene-copy .poster-headline{font-size:clamp(40px,5.1vw,57px)}}
+@media(max-width:680px){.scene-copy .poster-headline{font-size:clamp(34px,8.5vw,56px);line-height:.98}.scene-copy .poster-headline span{margin-top:5px}}
+@media(max-width:360px){.scene-copy .poster-headline{font-size:34px}}
+
+
+
+
+
+
+/* Scroll-controlled parallax and continuous shadow transition. */
+
+.shadow-wipe{
+  position:absolute;inset:0 0 auto;height:170%;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(22,20,17,0) 0%,rgba(22,20,17,.54) 7%,#161411 16%,#161411 100%);
+  transform:translate3d(0,var(--wipe-y,110vh),0);will-change:transform;
+}
+.motion-enabled .scroll-cue{opacity:calc(1 - var(--wipe-progress,0))}
+@media(prefers-reduced-motion:reduce){.shadow-wipe{display:none!important}}
+
+
+
+
+/* v0.17: the book section overlaps the departing sticky Mars scene.
+   The layout offset is stable for the entire scroll, including anchor navigation.
+   Only visibility is scroll-driven; reduced-motion users keep ordinary flow. */
+.motion-enabled .scene-two{
+  position:relative;z-index:8;isolation:isolate;
+  margin-top:calc(-1 * var(--book-overlap,0px));
+  opacity:var(--book-opacity,0);
+  pointer-events:var(--book-hit,none);
+  overflow-anchor:none;
+}
+.motion-enabled .scene-two::before{
+  content:"";position:absolute;inset:0;left:50%;width:100vw;transform:translateX(-50%);
+  background:linear-gradient(to bottom,transparent 0,#161411 36px,#161411 100%);
+  z-index:-1;pointer-events:none;
+}
+
+/* v0.20: shade independently fades from translucent to fully opaque. */
+.shadow-wipe{opacity:var(--shade-opacity,1);}
